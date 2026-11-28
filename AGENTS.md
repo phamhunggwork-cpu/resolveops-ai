@@ -26,7 +26,10 @@ Personal portfolio project: staff support desk using authorized order facts, ver
 
 ## Work and Git
 
-- Scope this phase to local initialization. No remote push, deployment, production access, global settings or paid resources. Later user authorization can expand scope.
-- Inspect git status and preserve user edits. Use small feat/fix/docs/chore commits only when requested; no remote or automatic initial commit.
+- Product scope remains local initialization. The owner authorized public GitHub source publication and repository CI/main protection setup. Deployment, production access, global settings and paid resources still require their own authorization.
+- Follow GitHub Flow in docs/DEVELOPMENT.md: main is the only long-lived branch; start a short-lived codex/<task-or-change> branch from updated main. Never push directly or force-push to main, bypass protection, or merge failing checks.
+- Inspect git status and preserve user edits. Commit/push/PR/merge only within the user's authorized scope; existing authorization remains effective. Use small feat/fix/docs/chore commits. Publish changes through a PR, review its diff, require repository-check plus relevant boundary evidence, then squash merge and delete the branch.
+- Keep one active implementation branch by default. Map roadmap work to Txx/requirements and milestone; split only into independently verifiable PRs. Tags mark achieved milestone criteria, not elapsed Dxx dates. Never move a published milestone tag or claim merge/tag means deployment.
+- Main protection requires PRs, up-to-date passing repository-check, resolved conversations and linear history; it applies to administrators and blocks force pushes/deletion. Solo development requires zero external approvals, but complete diff review remains mandatory. An agent may review and merge within user-authorized scope; the owner retains merge authority. Never weaken these rules to unblock work; report the actual blocker.
 - Update PROJECT_STATUS.md with implemented behavior, checks and next task. Record material architecture changes and rationale in docs/ARCHITECTURE.md; ask only when a change conflicts with confirmed scope or needs missing authorization.
 - Keep one canonical skill in .agents/skills. Claude's wrapper points there. Do not create redundant instruction sets, speculative modules or empty directories. Coordinate agents with disjoint files/worktrees; do not spawn agents unless requested.

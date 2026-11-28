@@ -5,6 +5,7 @@ Updated 2026-11-28. Stage: local initialization, not a working support automatio
 ## Implemented
 
 - Initial source baseline on main with public GitHub remote: https://github.com/phamhunggwork-cpu/resolveops-ai. Initial commit and publication authorized by the owner on 2026-11-28; application deployment remains a separate future task.
+- GitHub Flow instructions and PR template added: short-lived codex branches, task/requirement traceability, reviewed PRs and squash merges. CI workflow defines repository-check for PRs/main with Node 24.15.0, npm 11.12.1 and no provider credentials. Remote CI execution and main protection are being verified during this setup; consult the PR and GitHub settings for observed enforcement.
 - npm workspaces, pinned dependencies and root lockfile; strict TypeScript and Biome.
 - React/Vite development shell and Fastify localhost health endpoint; no business API.
 - Shared AGENTS.md, Claude import and skill bridge; one canonical integration skill.
