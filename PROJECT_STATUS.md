@@ -5,7 +5,7 @@ Updated 2026-11-28. Stage: local initialization, not a working support automatio
 ## Implemented
 
 - Initial source baseline on main with public GitHub remote: https://github.com/phamhunggwork-cpu/resolveops-ai. Initial commit and publication authorized by the owner on 2026-11-28; application deployment remains a separate future task.
-- GitHub Flow instructions and PR template added: short-lived codex branches, task/requirement traceability, reviewed PRs and squash merges. CI workflow defines repository-check for PRs/main with Node 24.15.0, npm 11.12.1 and no provider credentials. Remote CI execution and main protection are being verified during this setup; consult the PR and GitHub settings for observed enforcement.
+- GitHub Flow instructions and PR template added: short-lived codex branches, task/requirement traceability, reviewed PRs and squash merges. CI runs repository-check for PRs/main with Node 24.15.0, npm 11.12.1 and no provider credentials. Main protection is enabled: PR required, up-to-date repository-check bound to GitHub Actions, resolved conversations, linear history, administrator enforcement, no force pushes/deletion and zero required external approvals for solo work. Squash-only merging and automatic remote branch deletion are configured.
 - npm workspaces, pinned dependencies and root lockfile; strict TypeScript and Biome.
 - React/Vite development shell and Fastify localhost health endpoint; no business API.
 - Shared AGENTS.md, Claude import and skill bridge; one canonical integration skill.
@@ -15,6 +15,8 @@ Updated 2026-11-28. Stage: local initialization, not a working support automatio
 - Deep planning baseline in docs/planning: document/code analysis, 31 requirements, 40 work tasks, 88 daily slots, estimates, risks and acceptance gates. This is planning evidence, not implemented product behavior.
 
 ## Verification
+
+GitHub Flow setup on 2026-11-28: local `npm run check` passes; [PR #1](https://github.com/phamhunggwork-cpu/resolveops-ai/pull/1) exercised the workflow and [the first GitHub Actions run](https://github.com/phamhunggwork-cpu/resolveops-ai/actions/runs/46136719421) passed repository-check on Ubuntu. GitHub's protection/settings API confirmed the main requirements and squash/delete settings after this run. Any subsequent source update must pass the latest PR check before merge; run history is the source for final-head/main CI results. No direct-push or force-push probe was attempted.
 
 Initial publication check on 2026-11-28: `npm run check` passes repository validation, Biome, typechecking, 1 gateway test, 22 offline reference tests and both builds. The previously reported Biome failure was resolved by normalizing only the line endings in docs/audit-result.json to LF, matching .gitattributes; its audit data is unchanged. Basic credential-pattern checks and the publication file list were reviewed; ignored local configuration, dependencies and build outputs are excluded. No database, browser, n8n, real-model or provider integration test was run. See docs/planning/09_PROJECT_STATUS.md for planning validation and remaining gates.
 
