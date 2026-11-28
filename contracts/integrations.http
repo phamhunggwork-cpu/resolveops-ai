@@ -1,0 +1,85 @@
+# Illustrative contract examples only. Synthetic/redacted responses, not live results.
+# Replace variables in your own sandbox. Do not commit real tokens or keys.
+# Sources and auth/limits/alternatives are documented in REPORT.vi.html section 13.
+
+### WooCommerce: read a single permitted order (gateway only)
+GET https://{{store_host}}/wp-json/wc/v3/orders/1042
+Authorization: Basic {{base64_readonly_key_colon_secret}}
+Accept: application/json
+
+# Synthetic minimal response excerpt:
+# {"id":1042,"status":"processing","date_modified_gmt":"2026-11-28T01:00:00","billing":{"email":"buyer@example.test"}}
+# Gateway checks verified case identity and returns only authorized facts to agent.
+
+### Gmail: fetch a message from the dedicated demo support mailbox
+GET https://gmail.googleapis.com/gmail/v1/users/me/messages/{{message_id}}?format=full
+Authorization: Bearer {{gmail_oauth_access_token}}
+
+# Synthetic excerpt, MIME part shapes vary:
+# {"id":"demo_msg_1","threadId":"demo_thread_1","payload":{"mimeType":"text/plain","body":{"data":"SGVsbG8"}}}
+
+### OpenAI Responses: tool-calling shape (n8n normally builds this request)
+POST https://api.openai.com/v1/responses
+Authorization: Bearer {{openai_project_key}}
+Content-Type: application/json
+
+{
+  "model":"gpt-6.1-terra",
+  "input":"Which current policy covers unopened-item returns?",
+  "store":false,
+  "tools":[{
+    "type":"function",
+    "name":"search_policies",
+    "description":"Read current approved store policy for the fixed case context.",
+    "parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false},
+    "strict":true
+  }]
+}
+
+# Synthetic output excerpt; runtime handles all output item types:
+# {"id":"resp_synthetic","output":[{"type":"function_call","call_id":"call_synthetic","name":"search_policies","arguments":"{\"query\":\"unopened returns\"}"}]}
+# Execute only allowlisted server tools, then provide function_call_output with
+# the same call_id. The model response never authorizes a write or customer send.
+
+### OpenAI embeddings: match the database column dimension
+POST https://api.openai.com/v1/embeddings
+Authorization: Bearer {{openai_project_key}}
+Content-Type: application/json
+
+{"model":"text-embedding-3-small","input":"Unopened returns require staff review.","dimensions":1536}
+
+# Response excerpt (vector abbreviated; real vector must have exactly 1536 floats):
+# {"data":[{"index":0,"embedding":[0.01,0.02]}],"usage":{"prompt_tokens":8,"total_tokens":8}}
+
+### Supabase Data API: staff SELECT subject to grants AND RLS
+GET https://{{supabase_project}}.supabase.co/rest/v1/tickets?select=id,status&limit=1
+apikey: {{supabase_publishable_key}}
+Authorization: Bearer {{staff_user_jwt}}
+
+# Synthetic response:
+# [{"id":"00000000-0000-4000-8000-000000000001","status":"awaiting_approval"}]
+# Use the current supported SDK getUser/getClaims verification on the server.
+# Never infer staff role from editable user_metadata. No client table mutations.
+
+### Resend: only the frozen, human-approved outbox payload
+POST https://api.resend.com/emails
+Authorization: Bearer {{resend_sending_key}}
+User-Agent: resolveops-demo/0.1
+Content-Type: application/json
+Idempotency-Key: reply/00000000-0000-4000-8000-000000000002
+
+{"from":"Support <support@example.test>","to":["buyer@example.test"],"subject":"Your support request","text":"Your request is ready for staff review. No refund has been issued."}
+
+# Synthetic acceptance response: {"id":"synthetic_email_id"}
+# Acceptance is not delivery. Verify raw-body signed delivery callbacks separately.
+# example.test is not a verified sending domain; replace with your own sandbox.
+
+### Slack: internal notification only, no raw customer data
+POST https://slack.com/api/chat.postMessage
+Authorization: Bearer {{slack_bot_token}}
+Content-Type: application/json
+
+{"channel":"{{private_demo_channel}}","text":"A support draft is ready in the authenticated review desk.","unfurl_links":false,"unfurl_media":false}
+
+# Synthetic response: {"ok":true,"channel":"demo_channel","ts":"synthetic_ts"}
+# HTTP 200 may instead contain {"ok":false,"error":"not_in_channel"}; inspect body.

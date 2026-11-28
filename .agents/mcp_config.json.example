@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "supabase-dev-readonly": {
+      "serverUrl": "https://mcp.supabase.com/mcp?project_ref=REPLACE_WITH_DEV_REF&read_only=true&features=database,docs"
+    }
+  }
+}

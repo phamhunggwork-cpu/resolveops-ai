@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  background: #edf3f6;
+  color: #17324d;
+  font:
+    17px / 1.65 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 800px;
+  margin: 8vh auto;
+  padding: 32px;
+}
+h1 {
+  font-size: 52px;
+  line-height: 1.1;
+}
+h2 {
+  font-size: 27px;
+  font-weight: 500;
+}
+button {
+  background: #146c65;
+  color: white;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}

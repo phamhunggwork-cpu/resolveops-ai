@@ -1,0 +1,1 @@
+PASS: real localhost gateway health, frontend HTML response, and Vite /api proxy. Both temporary child servers stopped afterward. No browser interaction/E2E claim.

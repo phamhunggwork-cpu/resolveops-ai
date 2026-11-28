@@ -1,0 +1,197 @@
+[
+  {
+    "name": "fastify",
+    "registry_latest_observed": "5.12.8",
+    "engines": null,
+    "peerDependencies": null,
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/fastify/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "react",
+    "registry_latest_observed": "19.3.1",
+    "engines": {
+      "node": ">=0.10.0"
+    },
+    "peerDependencies": null,
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/react/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "react-dom",
+    "registry_latest_observed": "19.3.1",
+    "engines": null,
+    "peerDependencies": {
+      "react": "^19.3.1"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/react-dom/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "vite",
+    "registry_latest_observed": "8.4.0",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "tsx": "^4.8.1",
+      "jiti": ">=1.21.0",
+      "less": "^4.0.0",
+      "sass": "^1.70.0",
+      "yaml": "^2.4.2",
+      "stylus": ">=0.54.8",
+      "terser": "^5.16.0",
+      "esbuild": "^0.27.0 || ^0.28.0",
+      "sugarss": "^5.0.0",
+      "@types/node": "^20.19.0 || >=22.12.0",
+      "sass-embedded": "^1.70.0",
+      "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/vite/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "@vitejs/plugin-react",
+    "registry_latest_observed": "6.3.0",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "vite": "^8.0.0",
+      "oxc-transform-react": ">=0.152.0 <0.157.0",
+      "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+      "babel-plugin-react-compiler": "^1.0.0"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/%40vitejs%2Fplugin-react/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "typescript",
+    "registry_latest_observed": "7.0.2",
+    "engines": {
+      "node": ">=16.20.0"
+    },
+    "peerDependencies": null,
+    "license": "Apache-2.0",
+    "source": "https://registry.npmjs.org/typescript/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "tsx",
+    "registry_latest_observed": "4.23.15",
+    "engines": {
+      "node": ">=18.0.0"
+    },
+    "peerDependencies": null,
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/tsx/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "vitest",
+    "registry_latest_observed": "5.1.2",
+    "engines": {
+      "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+    },
+    "peerDependencies": {
+      "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+      "jsdom": "*",
+      "happy-dom": "*",
+      "@vitest/ui": "5.1.2",
+      "@types/node": "^22.0.0 || >=24.0.0",
+      "@edge-runtime/vm": "*",
+      "@opentelemetry/api": "^1.9.0",
+      "@vitest/coverage-v8": "5.1.2",
+      "@vitest/browser-preview": "5.1.2",
+      "@vitest/coverage-istanbul": "5.1.2",
+      "@vitest/browser-playwright": "5.1.2",
+      "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/vitest/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "@biomejs/biome",
+    "registry_latest_observed": "2.6.9",
+    "engines": {
+      "node": ">=14.21.3"
+    },
+    "peerDependencies": null,
+    "license": "MIT OR Apache-2.0",
+    "source": "https://registry.npmjs.org/%40biomejs%2Fbiome/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "zod",
+    "registry_latest_observed": "4.6.7",
+    "engines": null,
+    "peerDependencies": null,
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/zod/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "@types/react",
+    "registry_latest_observed": "19.3.3",
+    "engines": null,
+    "peerDependencies": {},
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/%40types%2Freact/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "@types/react-dom",
+    "registry_latest_observed": "19.3.0",
+    "engines": null,
+    "peerDependencies": {
+      "@types/react": "^19.3.0"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/%40types%2Freact-dom/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "@supabase/supabase-js",
+    "registry_latest_observed": "2.119.2",
+    "engines": {
+      "node": ">=22.0.0"
+    },
+    "peerDependencies": {
+      "@opentelemetry/api": ">=1.0.0"
+    },
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/%40supabase%2Fsupabase-js/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  },
+  {
+    "name": "n8n",
+    "registry_latest_observed": "2.49.8",
+    "engines": {
+      "node": ">=24.0.0"
+    },
+    "peerDependencies": null,
+    "license": "SEE LICENSE IN LICENSE.md",
+    "source": "https://registry.npmjs.org/n8n/latest",
+    "checked_date": "2026-11-28",
+    "note": "Latest observation; installed selection is authoritative in package-lock.json. @types/node separately pinned to Node 24 line."
+  }
+]

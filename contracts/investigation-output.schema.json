@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResolveOps investigation output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "reply", "citations", "escalate"],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["order_status", "returns", "product", "complaint", "other"]
+    },
+    "reply": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6000
+    },
+    "citations": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "escalate": {
+      "type": "boolean"
+    }
+  }
+}

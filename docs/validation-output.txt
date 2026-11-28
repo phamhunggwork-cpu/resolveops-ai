@@ -1,0 +1,95 @@
+
+> resolveops-ai@0.1.0 check
+> npm run check:repo && npm run lint && npm run typecheck && npm test && npm run test:reference && npm run build
+
+
+> resolveops-ai@0.1.0 check:repo
+> node scripts/check-repo.mjs
+
+Repository structure, JSON, instruction bridge and basic credential-pattern checks passed (47 source files). This is not a complete secret/security scan.
+
+> resolveops-ai@0.1.0 lint
+> biome check .
+
+
+> resolveops-ai@0.1.0 typecheck
+> npm run typecheck --workspaces
+
+
+> @resolveops/review-desk@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @resolveops/gateway@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> resolveops-ai@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/Workspace/resolveops-ai
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:33:32
+   Duration  498ms (import 86%, tests 8%, transform 4%, worker 2%)
+
+
+> resolveops-ai@0.1.0 test:reference
+> node --test tests/reference/core.test.mjs
+
+✔ replay preserves case revision (2.2255ms)
+✔ same event ID with changed payload conflicts (0.5523ms)
+✔ same event in another tenant stays separate (0.2851ms)
+✔ malformed inbound fails validation (0.1527ms)
+✔ oversized inbound fails before processing (0.1825ms)
+✔ unknown AI category is rejected (1.0014ms)
+✔ policy answer without evidence is blocked (0.2687ms)
+✔ cross-tenant and retired policy citations are blocked (0.3267ms)
+✔ complaint requires human escalation (0.2916ms)
+✔ operator cannot approve (0.4131ms)
+✔ other tenant cannot approve (0.2415ms)
+✔ changed hash cannot be approved (0.2083ms)
+✔ double approval returns the same outbox item (0.3735ms)
+✔ new message invalidates stale approval and queued sends (0.3728ms)
+✔ timeout after provider acceptance retries identical key and content (0.946ms)
+✔ ambiguous send after 23h requires manual reconciliation (0.2506ms)
+✔ provider 409 is never retried with a new key (0.2234ms)
+✔ concurrent idempotent request retries the same key (0.2349ms)
+✔ accepted does not mean delivered and is not sent again (0.2096ms)
+✔ payment and delete tools are absent from allowlist (0.1691ms)
+✔ unverified customer cannot read order status (0.1976ms)
+✔ retry respects Retry-After and caps exponential component (0.1337ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.3874
+
+> resolveops-ai@0.1.0 build
+> npm run build --workspaces
+
+
+> @resolveops/review-desk@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.28 kB
+dist/assets/index-CgXemOo4.css    0.40 kB │ gzip:  0.27 kB
+dist/assets/index-DBMSwoGp.js   219.82 kB │ gzip: 68.92 kB
+
+✓ built in 128ms
+
+> @resolveops/gateway@0.1.0 build
+> tsc -p tsconfig.json
+
+Checked 31 files in 16ms. No fixes applied.

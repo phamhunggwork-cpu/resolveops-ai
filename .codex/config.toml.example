@@ -1,0 +1,3 @@
+# Inactive example only; no tokens. Select a disposable project and authorize first.
+[mcp_servers.supabase_dev_readonly]
+url = "https://mcp.supabase.com/mcp?project_ref=REPLACE_WITH_DEV_REF&read_only=true&features=database,docs"

@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Desk, retryDelayMs } from './core.mjs';
+const reviewer = { tenant: 'demo', role: 'reviewer' };
+const event = { provider: 'fixture', event_id: 'm1', thread_id: 't1', text: 'Where is order 1042?' };
+function setup() {
+  const desk = new Desk(); const receipt = desk.receive('demo', event);
+  const draft = desk.draft(reviewer, receipt.case_id, 1, { category: 'order_status', reply: 'Order 1042 is processing.', citations: [] });
+  return { desk, receipt, draft };
+}
+test('replay preserves case revision', () => { const {desk,receipt}=setup(); assert.equal(desk.receive('demo', event).duplicate,true); assert.equal(desk.getCase(receipt.case_id).revision,1); });
+test('same event ID with changed payload conflicts', () => { const {desk}=setup(); assert.throws(()=>desk.receive('demo',{...event,text:'changed'}),/IDEMPOTENCY_CONFLICT/); });
+test('same event in another tenant stays separate', () => { const {desk,receipt}=setup(); assert.notEqual(desk.receive('other',event).case_id,receipt.case_id); });
+test('malformed inbound fails validation', () => assert.throws(()=>new Desk().receive('demo',{text:'x'}),/INVALID_EVENT/));
+test('oversized inbound fails before processing', () => assert.throws(()=>new Desk().receive('demo',{...event,text:'x'.repeat(12001)}),/PAYLOAD_TOO_LARGE/));
+test('unknown AI category is rejected', () => { const {desk,receipt}=setup(); assert.throws(()=>desk.draft(reviewer,receipt.case_id,1,{category:'refund_now',reply:'ok',citations:[]}),/INVALID_AI_OUTPUT/); });
+test('policy answer without evidence is blocked', () => {const {desk,receipt}=setup();assert.throws(()=>desk.draft(reviewer,receipt.case_id,1,{category:'returns',reply:'30 days',citations:[]}),/EVIDENCE_REQUIRED/);});
+test('cross-tenant and retired policy citations are blocked', () => {const {desk,receipt}=setup();for(const chunk of [{id:'c1',version:1,active:true,tenant:'other'},{id:'c1',version:1,active:false,tenant:'demo'}]) assert.throws(()=>desk.draft(reviewer,receipt.case_id,1,{category:'returns',reply:'30 days',citations:[{id:'c1',version:1}]},[chunk]),/INVALID_CITATION/);});
+test('complaint requires human escalation', () => {const {desk,receipt}=setup();assert.throws(()=>desk.draft(reviewer,receipt.case_id,1,{category:'complaint',reply:'ok',citations:[],escalate:false}),/ESCALATION_REQUIRED/);});
+test('operator cannot approve', () => {const {desk,draft}=setup();assert.throws(()=>desk.approve({...reviewer,role:'operator'},draft.id,draft.hash,'buyer@example.test'),/FORBIDDEN/);});
+test('other tenant cannot approve', () => {const {desk,draft}=setup();assert.throws(()=>desk.approve({...reviewer,tenant:'other'},draft.id,draft.hash,'buyer@example.test'),/FORBIDDEN/);});
+test('changed hash cannot be approved', () => {const {desk,draft}=setup();assert.throws(()=>desk.approve(reviewer,draft.id,'tampered','buyer@example.test'),/DRAFT_CHANGED/);});
+test('double approval returns the same outbox item', () => {const {desk,draft}=setup();const one=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');const two=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');assert.equal(one.id,two.id);});
+test('new message invalidates stale approval and queued sends', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');desk.receive('demo',{...event,event_id:'m2',text:'Cancel that question'});assert.throws(()=>desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test'),/STALE_DRAFT/);let sent=0;assert.equal(desk.dispatch(o.id,0,()=>{sent++;}).state,'cancelled_stale');assert.equal(sent,0);});
+test('timeout after provider acceptance retries identical key and content', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');const calls=[];const sent=new Map();let first=true;const provider=x=>{calls.push(x);if(!sent.has(x.key))sent.set(x.key,'email_1');if(first){first=false;throw Error('socket timeout');}return {status:200,id:sent.get(x.key)};};assert.equal(desk.dispatch(o.id,0,provider).state,'retry');assert.equal(desk.dispatch(o.id,10000,provider).state,'accepted');assert.deepEqual(calls[0],calls[1]);assert.equal(sent.size,1);});
+test('ambiguous send after 23h requires manual reconciliation', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');desk.dispatch(o.id,0,()=>{throw Error('timeout');});assert.equal(desk.dispatch(o.id,23*3600000,()=>assert.fail('must not resend')).state,'manual_reconcile');});
+test('provider 409 is never retried with a new key', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');assert.equal(desk.dispatch(o.id,0,()=>({status:409})).state,'dead_letter');});
+test('concurrent idempotent request retries the same key', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');assert.equal(desk.dispatch(o.id,0,()=>({status:409,error_code:'concurrent_idempotent_requests'})).state,'retry');assert.equal(desk.dispatch(o.id,10000,x=>{assert.equal(x.key,o.key);return {status:200,id:'e1'};}).state,'accepted');});
+test('accepted does not mean delivered and is not sent again', () => {const {desk,draft}=setup();const o=desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');assert.equal(desk.dispatch(o.id,0,()=>({status:200,id:'e1'})).state,'accepted');assert.equal(desk.dispatch(o.id,100,()=>assert.fail('duplicate')).state,'accepted');});
+test('payment and delete tools are absent from allowlist', () => {const d=new Desk();for(const name of ['refund_order','delete_customer','http_any_url'])assert.throws(()=>d.callTool(name),/TOOL_NOT_ALLOWED/);});
+test('unverified customer cannot read order status', () => {const {desk,receipt}=setup();assert.throws(()=>desk.readOrder(reviewer,receipt.case_id,{tenant:'demo',verified_identity:false,billing_email:'buyer@example.test'},'buyer@example.test'),/IDENTITY_REQUIRED/);});
+test('retry respects Retry-After and caps exponential component', () => {assert.equal(retryDelayMs(1,30,()=>0),30000);assert.equal(retryDelayMs(20,0,()=>1),900000);});

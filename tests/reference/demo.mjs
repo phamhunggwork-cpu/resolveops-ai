@@ -1,0 +1,13 @@
+import { Desk } from './core.mjs';
+const desk = new Desk();
+const reviewer = {tenant:'demo',role:'reviewer'};
+const event = {provider:'fixture',event_id:'msg-001',thread_id:'thread-001',text:'Can I return order 1042?'};
+const intake = desk.receive('demo',event);
+const toolTrace = ['get_order_status','search_policies'].map(x=>desk.callTool(x));
+const draft = desk.draft(reviewer,intake.case_id,1,{category:'returns',reply:'Your return request needs a team review under policy RET-01. No refund has been issued.',citations:[{id:'RET-01',version:1}]},[{id:'RET-01',version:1,tenant:'demo',active:true}]);
+const outbox = desk.approve(reviewer,draft.id,draft.hash,'buyer@example.test');
+const provider = new Map();let first=true;
+const send=x=>{provider.set(x.key,'synthetic-email-1');if(first){first=false;throw Error('simulated response loss');}return {status:200,id:provider.get(x.key)};};
+const firstAttempt=desk.dispatch(outbox.id,0,send).state;
+const recovered=desk.dispatch(outbox.id,10000,send).state;
+console.log(JSON.stringify({mode:'OFFLINE_SIMULATION_NO_LIVE_AI_OR_EMAIL',toolTrace,duplicate:desk.receive('demo',event).duplicate,firstAttempt,recovered,provider_unique_emails:provider.size,delivery_confirmed:false},null,2));
